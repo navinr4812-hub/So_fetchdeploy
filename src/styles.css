@@ -1,0 +1,393 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ----------------------------------------------------------------------------
+ * So Fetch — Soft Pastel Moodboard System
+ *
+ * Pinterest-meets-Tumblr energy. Pastel gradients, hot-pink script accents,
+ * serif display headings, generous soft surfaces. Built for "chronically
+ * in love" gifting — warm, dreamy, a little playful.
+ * -------------------------------------------------------------------------- */
+
+@theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", "Georgia", serif;
+  --font-script: "Caveat", "Brush Script MT", cursive;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --radius-2xl: calc(var(--radius) + 12px);
+  --radius-3xl: calc(var(--radius) + 20px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  /* Pastel moodboard tokens */
+  --color-cream: var(--cream);
+  --color-oat: var(--oat);
+  --color-blush: var(--blush);
+  --color-blush-deep: var(--blush-deep);
+  --color-hotpink: var(--hotpink);
+  --color-peach: var(--peach);
+  --color-lilac: var(--lilac);
+  --color-mint: var(--mint);
+  --color-butter: var(--butter);
+  --color-sky: var(--sky);
+  --color-charcoal: var(--charcoal);
+  --color-success: var(--success);
+
+  --gradient-dream: var(--gradient-dream);
+  --gradient-pinkpeach: var(--gradient-pinkpeach);
+}
+
+:root {
+  --radius: 1.25rem;
+
+  /* Pastel palette */
+  --cream: #fdf6ee;
+  --oat: #faeede;
+  --blush: #ffe1e6;
+  --blush-deep: #ffc8d2;
+  --hotpink: #c22a4c;
+  --peach: #ffe2cc;
+  --lilac: #e7d5f2;
+  --mint: #cfeadc;
+  --butter: #ffe9b8;
+  --sky: #d6e6f7;
+  --charcoal: #2d1f2d;
+  --success: #5fa776;
+
+  --gradient-dream: linear-gradient(
+    135deg,
+    #ffd9e3 0%,
+    #ffe2cc 35%,
+    #fff1d6 70%,
+    #fef6e8 100%
+  );
+  --gradient-pinkpeach: linear-gradient(120deg, #ffd9e3 0%, #ffe7d2 100%);
+
+  --background: var(--cream);
+  --foreground: var(--charcoal);
+  --card: #ffffff;
+  --card-foreground: var(--charcoal);
+  --popover: #ffffff;
+  --popover-foreground: var(--charcoal);
+
+  --primary: var(--hotpink);
+  --primary-foreground: #ffffff;
+
+  --secondary: var(--blush);
+  --secondary-foreground: var(--charcoal);
+
+  --muted: var(--oat);
+  --muted-foreground: #6b556b;
+
+  --accent: var(--blush-deep);
+  --accent-foreground: var(--charcoal);
+
+  --destructive: #d93a4a;
+  --destructive-foreground: #ffffff;
+
+  --border: #f3e3d6;
+  --input: #f3e3d6;
+  --ring: var(--hotpink);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Several decorative elements are rotated a few degrees (mood tiles,
+       the floating hero sparkle/heart) — a rotated box can visually poke a
+       little past its own container even though it isn't "overflowing" in
+       the normal sense. With nothing stopping it, that turns into a sliver
+       of stray horizontal scroll on the whole page, which is mostly
+       invisible until someone pinches to zoom on mobile — at which point
+       it reads as the page misaligning/sliding sideways. This doesn't
+       affect pinch-zoom itself (still fully enabled), just clips the extra
+       scroll room those elements would otherwise create. */
+    overflow-x: hidden;
+  }
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  .font-script {
+    font-family: var(--font-script);
+    font-weight: 500;
+  }
+  button, a { -webkit-tap-highlight-color: transparent; }
+}
+
+@utility container-page {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  max-width: 1320px;
+}
+@media (min-width: 768px) {
+  .container-page { padding-inline: 2rem; }
+}
+
+@layer components {
+  .btn { display: inline-flex; min-height: 2.75rem; align-items: center; justify-content: center; border-radius: 9999px; border: 1px solid var(--charcoal); background: var(--charcoal); color: var(--cream); padding-inline: 1.25rem; font-size: 0.875rem; font-weight: 500; }
+  .btn-secondary { background: var(--cream); color: var(--charcoal); }
+}
+
+@utility section-pad {
+  padding-block: 3rem;
+}
+@media (min-width: 768px) {
+  .section-pad { padding-block: 4.5rem; }
+}
+
+@utility surface-oat { background-color: var(--oat); }
+@utility surface-blush { background-color: var(--blush); }
+@utility surface-dream { background-image: var(--gradient-dream); }
+@utility text-hotpink { color: var(--hotpink); }
+@utility bg-hotpink { background-color: var(--hotpink); }
+
+/* Pinterest-style masonry via CSS columns */
+@utility masonry {
+  column-count: 2;
+  column-gap: 1rem;
+}
+@media (min-width: 640px) { .masonry { column-count: 3; column-gap: 1.25rem; } }
+@media (min-width: 1024px) { .masonry { column-count: 4; column-gap: 1.5rem; } }
+@media (min-width: 1280px) { .masonry { column-count: 5; column-gap: 1.5rem; } }
+
+@utility masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+  display: block;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+.animate-marquee {
+  animation: marquee 35s linear infinite;
+  will-change: transform;
+}
+.animate-marquee-slow {
+  animation: marquee 60s linear infinite;
+  will-change: transform;
+}
+@media (hover: hover) {
+  .animate-marquee:hover,
+  .animate-marquee-slow:hover { animation-play-state: paused; }
+}
+
+/* Reviews marquee: track content is duplicated x2, so -50% of the (doubled)
+   track's own width equals exactly one copy-width — the standard seamless
+   infinite-loop formula (no jump, no gap). Same 60s original speed. */
+@keyframes reviews-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-reviews-marquee {
+  animation: reviews-marquee 60s linear infinite;
+  will-change: transform;
+}
+
+/* Cart badge: quick pop whenever the count changes (item added/removed),
+   so there's a clear, low-friction signal without opening the drawer. */
+@keyframes badge-pop {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.animate-badge-pop {
+  animation: badge-pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+
+/* Occasion grid: each tile sits at a slight sticker-like tilt (--rot,
+   set inline per tile). On hover it wobbles past straight before settling —
+   like a flicked sticker — then lifts. The subtitle "stamp" pill tilts the
+   opposite way and pops a touch more, so the whole tile feels like it's
+   peeling up off the page. */
+.mood-tile {
+  transform: rotate(var(--rot, 0deg));
+  transition: box-shadow 0.25s ease;
+}
+.mood-tile:hover {
+  animation: mood-wobble 0.5s ease forwards;
+}
+@keyframes mood-wobble {
+  0% { transform: rotate(var(--rot, 0deg)) translateY(0); }
+  35% { transform: rotate(calc(var(--rot, 0deg) * -1.6)) translateY(-4px); }
+  65% { transform: rotate(calc(var(--rot, 0deg) * 0.5)) translateY(-4px); }
+  100% { transform: rotate(0deg) translateY(-4px); }
+}
+.mood-stamp {
+  transform: rotate(calc(var(--rot, 0deg) * -1));
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.mood-tile:hover .mood-stamp {
+  transform: rotate(0deg) scale(1.08);
+}
+
+.category-tile {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.category-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -8px rgba(45, 31, 45, 0.28);
+}
+
+/* Marble + shining gold frame for the featured "Grand Gestures" tile */
+.marble-gold-tile {
+  background-color: #faf9f6;
+  background-image:
+    linear-gradient(115deg, transparent 40%, rgba(150, 150, 150, 0.08) 41%, transparent 43%),
+    linear-gradient(70deg, transparent 60%, rgba(150, 150, 150, 0.06) 61%, transparent 64%),
+    linear-gradient(20deg, transparent 25%, rgba(150, 150, 150, 0.05) 26%, transparent 28%);
+  animation: frame-shine 2.2s ease-in-out infinite;
+}
+@keyframes frame-shine {
+  0%, 100% { box-shadow: inset 0 0 0 2px #f4c430, 0 0 10px 1px rgba(244, 196, 48, 0.35); }
+  50%      { box-shadow: inset 0 0 0 2.5px #fff2c8, 0 0 18px 4px rgba(244, 196, 48, 0.75); }
+}
+.text-gold-shine {
+  color: #c9891a;
+}
+
+/* Same shining gold frame, reused on grand-gesture product cards in listings */
+.grand-gesture-card {
+  animation: frame-shine 2.2s ease-in-out infinite;
+}
+
+.gold-sparkle {
+  position: absolute;
+  color: #fff2c8;
+  text-shadow: 0 0 8px rgba(244, 196, 48, 0.9);
+  pointer-events: none;
+  opacity: 0;
+  animation: gold-twinkle 2.4s ease-in-out infinite;
+}
+.gold-sparkle-1 { top: 18%; left: 20%; font-size: 15px; animation-delay: 0s;   }
+.gold-sparkle-2 { top: 32%; right: 16%; font-size: 11px; animation-delay: 0.6s; }
+.gold-sparkle-3 { bottom: 38%; left: 30%; font-size: 13px; animation-delay: 1.3s; }
+.gold-sparkle-4 { bottom: 30%; right: 22%; font-size: 10px; animation-delay: 1.8s; }
+
+@keyframes gold-twinkle {
+  0%, 100% { opacity: 0;    transform: scale(0.5); }
+  50%      { opacity: 1;    transform: scale(1); }
+}
+
+/* Category row: swipe hint chevron */
+@keyframes swipe-hint {
+  0%, 100% { transform: translateX(0);   opacity: 0.55; }
+  50%      { transform: translateX(5px); opacity: 1;    }
+}
+.animate-swipe-hint {
+  animation: swipe-hint 1.8s ease-in-out infinite;
+}
+
+/* Hero banner: soft hearts/sparkles/petals drifting upward through the
+   card, like the "grand gestures" gold-sparkle treatment but ambient
+   across the whole hero rather than one tile. Pure transform/opacity so
+   it's cheap to animate; each particle gets its own horizontal drift via
+   --drift (set inline per-particle) so they don't all float in a
+   perfectly straight line. */
+@keyframes hero-float-rise {
+  /* Vertical travel is driven by `bottom` (not `transform: translateY()`):
+     percentages on `bottom` resolve against the *containing block's*
+     height, which is what we want here. Percentages inside
+     `transform: translate()` resolve against the element's OWN box
+     instead — for a 10-22px particle that meant "-130%" was only ever
+     ~13-29px of real movement, making the whole effect nearly invisible.
+     Horizontal drift/rotation stay on `transform` since those are in
+     px/deg, not %, so they were never affected by that gotcha. */
+  0%   { bottom: -10%;  transform: translateX(0) rotate(0deg);                                    opacity: 0; }
+  10%  { opacity: var(--peak-opacity, 0.8); }
+  85%  { opacity: var(--peak-opacity, 0.8); }
+  100% { bottom: 120%;  transform: translateX(var(--drift, 12px)) rotate(var(--spin, 12deg));      opacity: 0; }
+}
+.hero-particle {
+  position: absolute;
+  bottom: -10%;
+  pointer-events: none;
+  animation: hero-float-rise var(--dur, 9s) ease-in var(--delay, 0s) infinite;
+  will-change: bottom, transform, opacity;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-particle { animation: none; opacity: 0; }
+}
+
+/* Birthday hero slide: confetti pieces twinkle/drift in place (small,
+   cheap animation — not a full fall simulation) and two balloons bob
+   gently, giving the slide an actually festive feel rather than just a
+   recolored copy of the other slides. */
+@keyframes confetti-twinkle {
+  0%, 100% { transform: rotate(var(--rot, 0deg)) scale(0.7); opacity: 0.35; }
+  50%      { transform: rotate(calc(var(--rot, 0deg) + 25deg)) scale(1); opacity: 0.9; }
+}
+.confetti-piece {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  animation: confetti-twinkle 2.6s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes balloon-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+.balloon-bob {
+  animation: balloon-bob 3.4s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece, .balloon-bob { animation: none; }
+}
+
+
+@layer base {
+  :where(button, summary, select, input:not([type="checkbox"], [type="radio"], [type="hidden"])) { min-height: 2.75rem; min-width: 2.75rem; }
+  :where(a):not(p a) { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
+}
+:focus-visible { outline: 3px solid var(--charcoal) !important; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee, .animate-marquee-slow, .animate-reviews-marquee { animation: none !important; }
+  .animate-marquee { flex-shrink: 1; flex-wrap: wrap; justify-content: center; white-space: normal; }
+  .animate-marquee > :nth-child(n + 5) { display: none; }
+}
+
+button[aria-label^="Go to slide"] { min-width: 2.75rem; min-height: 2.75rem; }

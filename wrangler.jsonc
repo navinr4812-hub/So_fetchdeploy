@@ -1,0 +1,36 @@
+/**
+ * Cloudflare Workers configuration for self-hosted TanStack Start + Nitro.
+ *
+ * Build step (`vite build`) runs the `nitro` Vite plugin with preset
+ * `cloudflare_module` and emits:
+ *   .output/server/index.mjs   <- Worker entry (this file's `main`)
+ *   .output/public/            <- static assets (served via the ASSETS binding)
+ *
+ * Nitro also emits `.output/server/wrangler.json` with the same shape; this
+ * root-level config exists so Cloudflare's auto-deploy / Git integration and
+ * a plain `wrangler deploy` both work without `--config` flags.
+ *
+ * Set runtime secrets/vars in the Cloudflare dashboard (or via
+ * `wrangler secret put ...`), NOT here:
+ *   VITE_SUPABASE_URL
+ *   VITE_SUPABASE_PUBLISHABLE_KEY
+ *   SUPABASE_SERVICE_ROLE_KEY
+ *   ADMIN_PASSWORD
+ *   RAZORPAY_KEY_ID
+ *   RAZORPAY_KEY_SECRET
+ *   RESEND_API_KEY
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cherish-ship",
+  "main": ".output/server/index.mjs",
+  "compatibility_date": "2025-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": ".output/public",
+    "binding": "ASSETS"
+  },
+  "observability": {
+    "enabled": true
+  }
+}
